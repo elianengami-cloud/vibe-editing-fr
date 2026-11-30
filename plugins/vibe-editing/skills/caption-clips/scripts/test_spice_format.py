@@ -49,6 +49,15 @@ CASES = [
     ("so one thing", "so one thing", "R4 keep one after 'so'"),
     ("one of the biggest mistakes", "one of the biggest mistakes", "R4 keep one (no preceding word)"),
     ("and one day it clicked", "and one day it clicked", "R4 keep one after 'and'"),
+    # pronoun guards — "one" needs a POSITIVE count signal (shipped "no 1 will care" 2026-06-12)
+    ("no one will care", "no one will care", "R4 keep pronoun 'no one'"),
+    ("which one", "which one", "R4 keep 'which one'"),
+    ("the only one who showed up", "the only one who showed up", "R4 keep 'only one who'"),
+    ("she was the only one.", "she was the only one", "R4 keep 'only one' at sentence end"),
+    ("just one of those days", "just one of those days", "R4 keep 'one of'"),
+    ("judgment is one", "judgment is one", "R4 keep trailing 'is one'"),
+    ("one day it clicked", "one day it clicked", "R4 keep bare 'one day' (no preceding word)"),
+    ("we hired one person", "we hired 1 person", "R4 count before counting noun -> 1"),
     # dictionary-locked one shot
     ("one shot", "one shot", "R9 one shot locked"),
     # one -> 1 if next is money word or number

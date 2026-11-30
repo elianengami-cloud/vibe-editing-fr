@@ -624,6 +624,32 @@ def apply_number_words(tokens):
     return out
 
 
+# Rule-4 positive count signals ("one" -> "1"). See apply_one_vs_1 for the reasoning.
+COUNT_ONE_PREV = {"only", "just", "least", "most", "exactly", "there's", "theres",
+                  "there\u2019s", "than"}
+# A follower that makes "one" a pronoun even after a count quantifier.
+KEEP_ONE_NEXT = {"of", "who", "whom", "whose", "that", "which", "another", "or", "and",
+                 "but", "is", "was", "will", "would", "can", "could", "should", "i",
+                 "you", "we", "they", "he", "she", "it", "the", "a", "an", "to"}
+
+
+def _one_is_count(tok, prev_w, nxt_w):
+    """True only when the bare word "one" carries a positive count signal (spec Rule 4)."""
+    if tok.trail or nxt_w is None:          # "the only one." / end of caption -> pronoun
+        return False
+    if nxt_w in KEEP_ONE_NEXT:              # "only one of them", "the only one who"
+        return False
+    if prev_w in COUNT_ONE_PREV:            # checked before KEEP_ONE_PREV: "only" lives in both
+        return True
+    if prev_w in KEEP_ONE_PREV:             # "so one thing", "and one day", "no one"
+        return False
+    if nxt_w in NEUTRAL_WORDS:              # "we closed one deal", "one deal"
+        return True
+    if prev_w is not None and nxt_w in COUNTING_NOUNS:   # "in one day", "hired one person"
+        return True
+    return False
+
+
 # ---------------------------------------------------------------------------
 # Rule 3 (impl): "one" vs "1"
 # ---------------------------------------------------------------------------
@@ -657,15 +683,19 @@ def apply_one_vs_1(tokens):
 
         # DEFAULT = KEEP THE WORD. In conversational speech a bare "one" is overwhelmingly the
         # pronoun / article — "no one", "one of the most", "the one thing", "is one of", "become
-        # one", "which one" — NOT a digit-worthy count. The ONLY paths to a numeral are the
-        # positive signals above (money / adjacent number, e.g. "one hundred" handled upstream) and
-        # the listicle labels "number/step/day one" -> "#1", which apply_listicle_sequence handles
-        # DOWNSTREAM by matching the WORD "one" (so keeping the word here does not break "#1").
-        #
-        # This replaces the old "default to 1" which shipped THREE numeral bugs in one batch
-        # (2026-06-12: "no 1 will care", "judgment is 1") — every one a pronoun mis-read as a count.
-        # KEEP_ONE_PREV / prev / nxt are left computed for clarity but no longer gate the keep.
-        _ = (prev_w, nxt_w, KEEP_ONE_PREV)  # (kept for readability; default is now KEEP)
+        # one", "which one" — NOT a digit-worthy count. The old "default to 1" shipped THREE
+        # numeral bugs in one batch (2026-06-12: "no 1 will care", "judgment is 1"), so a
+        # numeral now needs a POSITIVE count signal (spec Rule 4 examples), never a default:
+        #   a. next word is a context-neutral deal word   "we closed one deal" / "one deal"
+        #   b. next word is a counting noun, after a word "in one day" (bare "one day ..." keeps)
+        #   c. previous word is a count quantifier         "only one way", "just one more rep",
+        #      followed by a content word                  "at least one person", "there's one lesson"
+        # Guards that always keep the word: a conjunction/article/pronoun-former before it
+        # (KEEP_ONE_PREV), a sentence boundary after it ("the only one."), or a pronoun-ish
+        # follower ("only one of them", "the only one who"). Listicle labels "number/step/day
+        # one" -> "#1" are handled DOWNSTREAM by apply_listicle_sequence on the WORD "one".
+        if _one_is_count(tok, prev_w, nxt_w):
+            tok.text = "1"
         out.append(tok)
     return out
 

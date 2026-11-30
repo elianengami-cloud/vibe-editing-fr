@@ -1,0 +1,17 @@
+{
+  "name": "vibe-editing-marketplace",
+  "owner": {
+    "name": "Vibe Editing",
+    "url": ""
+  },
+  "metadata": {
+    "description": "Vibe Editing, édition française — la chaîne de clips courts pour Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "vibe-editing",
+      "source": "./plugins/vibe-editing",
+      "description": "Vidéo longue → clips verticaux sous-titrés en français (/edit) + vidéos horizontales (/highlight). Recadrage, sous-titres, rendu, contrôles. Livraison Frame.io + Monday en option (/monday)."
+    }
+  ]
+}

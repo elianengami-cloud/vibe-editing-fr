@@ -1,0 +1,8 @@
+{
+  "schema": "vibe-editorial-connection/v1",
+  "enabled": false,
+  "_note": "Désactivé dans l'édition française. Les playbooks éditoriaux livrés dans skills/edit/references/ sont la source de vérité : rien n'est téléchargé depuis un serveur tiers. Pour brancher VOTRE propre passerelle, renseignez function_url + project_ref, placez le jeton dans credential_file (jamais ici) et passez enabled à true.",
+  "function_url": "",
+  "project_ref": "",
+  "credential_file": "~/.config/vibe-editing/editorial-team.json"
+}

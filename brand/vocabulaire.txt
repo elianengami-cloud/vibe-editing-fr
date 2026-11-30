@@ -1,0 +1,8 @@
+# Vocabulaire de ta marque — une entrée par ligne, écrite EXACTEMENT comme tu la veux à l'écran.
+# Les sous-titres sont en minuscules ; tout ce qui est listé ici garde sa graphie.
+# Mets : ton prénom, le nom de tes programmes, tes marques, tes invitées, tes sigles.
+# Les lignes qui commencent par # sont ignorées. Exemples (retire le # pour les activer) :
+#
+# Eliane
+# Le Club
+# Mastermind Scale

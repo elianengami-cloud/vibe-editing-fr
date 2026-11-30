@@ -1,0 +1,31 @@
+{
+  "name": "vibe-editing",
+  "displayName": "Vibe Editing — édition française",
+  "version": "1.2.0",
+  "description": "Une vidéo longue entre, des clips verticaux montés et sous-titrés en français sortent. Récupération d'un fichier, d'un lien ou d'un lien Drive ; transcription en français ; sélection des meilleurs moments ; coupe ; recadrage 9:16 sur le visage ; sous-titres mot à mot (20 000 €, 33 %, noms propres) ; musique ; rendu ; contrôles. Apporte tes clés, tes vidéos, tes musiques et ta marque. Livraison Frame.io + Monday en option.",
+  "author": {
+    "name": "Vibe Editing",
+    "url": ""
+  },
+  "license": "MIT",
+  "keywords": [
+    "9:16",
+    "captions",
+    "clips",
+    "delivery",
+    "editing",
+    "face-tracking",
+    "ffmpeg",
+    "frameio",
+    "francophone",
+    "français",
+    "monday",
+    "reframe",
+    "short-form",
+    "sous-titres",
+    "transcription",
+    "vertical",
+    "video",
+    "yt-dlp"
+  ]
+}

@@ -78,7 +78,7 @@ comptes et demande où ranger les clips de chaque marque.
 ## Pour les curieuses
 
 ```bash
-cd plugins/vibe-editing && python3 -m pytest tests -q     # 66 tests, dont 31 pour le français
+cd plugins/vibe-editing && python3 -m pytest tests -q     # 67 tests, dont 31 pour le français
 ```
 
 ## Origine et licence
